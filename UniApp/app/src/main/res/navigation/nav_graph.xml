@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- Auth Fragments -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.uniapp.ui.auth.LoginFragment"
+        android:label="Login" />
+
+    <fragment
+        android:id="@+id/signupFragment"
+        android:name="com.example.uniapp.ui.auth.SignupFragment"
+        android:label="Sign Up" />
+
+    <!-- Teacher Navigation -->
+    <navigation
+        android:id="@+id/teacherNavigation"
+        app:startDestination="@id/teacherNavigationFragment">
+
+        <!-- NEW: Teacher Navigation Home Fragment -->
+        <fragment
+            android:id="@+id/teacherNavigationFragment"
+            android:name="com.example.uniapp.ui.teacher.TeacherNavigationFragment"
+            android:label="Teacher Home"
+            tools:layout="@layout/fragment_teacher_navigation">
+
+            <action
+                android:id="@+id/action_teacherNavigationFragment_to_teacherProfileFragment"
+                app:destination="@id/teacherProfileFragment" />
+            <action
+                android:id="@+id/action_teacherNavigationFragment_to_teacherApplicationsFragment"
+                app:destination="@id/teacherApplicationsFragment" />
+            <action
+                android:id="@+id/action_teacherNavigationFragment_to_teacherMessagesFragment"
+                app:destination="@id/teacherMessagesFragment" />
+
+            <action
+                android:id="@+id/action_global_loginFragment"
+                app:destination="@id/loginFragment"
+                app:popUpTo="@id/nav_graph"
+                app:popUpToInclusive="true" />
+        </fragment>
+
+        <!-- Existing Teacher Fragments -->
+        <fragment
+            android:id="@+id/teacherProfileFragment"
+            android:name="com.example.uniapp.ui.teacher.profile.TeacherProfileFragment" />
+
+        <fragment
+            android:id="@+id/teacherApplicationsFragment"
+            android:name="com.example.uniapp.ui.teacher.applications.TeacherApplicationsFragment"
+            android:label="Applications"
+            tools:layout="@layout/fragment_teacher_applications">
+            <action
+                android:id="@+id/action_teacherApplicationsFragment_to_studentDetailFragment"
+                app:destination="@id/studentDetailFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/studentDetailFragment"
+            android:name="com.example.uniapp.ui.teacher.applications.StudentDetailFragment"
+            android:label="Student Detail"
+            tools:layout="@layout/fragment_student_detail">
+
+            <argument
+                android:name="applicationId"
+                app:argType="long" />
+            <argument
+                android:name="studentId"
+                app:argType="long" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/teacherMessagesFragment"
+            android:name="com.example.uniapp.ui.teacher.messages.TeacherMessagesFragment" />
+    </navigation>
+
+    <!-- Student Navigation -->
+    <navigation
+        android:id="@+id/studentNavigation"
+        app:startDestination="@id/studentNavigationFragment">
+
+        <!-- NEW: Student Navigation Home Fragment -->
+        <fragment
+            android:id="@+id/studentNavigationFragment"
+            android:name="com.example.uniapp.ui.student.StudentNavigationFragment"
+            android:label="Student Home"
+            tools:layout="@layout/fragment_student_navigation">
+
+            <action
+                android:id="@+id/action_studentNavigationFragment_to_studentProfileFragment"
+                app:destination="@id/studentProfileFragment" />
+            <action
+                android:id="@+id/action_studentNavigationFragment_to_studentApplicationsFragment"
+                app:destination="@id/studentApplicationsFragment" />
+            <action
+                android:id="@+id/action_studentNavigationFragment_to_searchFragment"
+                app:destination="@id/searchFragment" />
+            <action
+                android:id="@+id/action_studentNavigationFragment_to_studentMessagesFragment"
+                app:destination="@id/studentMessagesFragment" />
+
+            <action
+                android:id="@+id/action_global_loginFragment"
+                app:destination="@id/loginFragment"
+                app:popUpTo="@id/nav_graph"
+                app:popUpToInclusive="true" />
+        </fragment>
+
+        <!-- Existing Student Fragments -->
+        <fragment
+            android:id="@+id/studentProfileFragment"
+            android:name="com.example.uniapp.ui.student.profile.StudentProfileFragment" />
+
+        <fragment
+            android:id="@+id/studentApplicationsFragment"
+            android:name="com.example.uniapp.ui.student.applications.StudentApplicationsFragment" />
+
+        <fragment
+            android:id="@+id/searchFragment"
+            android:name="com.example.uniapp.ui.student.search.SearchFragment">
+            <action
+                android:id="@+id/action_searchFragment_to_teacherDetailFragment"
+                app:destination="@id/teacherDetailFragment" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/teacherDetailFragment"
+            android:name="com.example.uniapp.ui.student.search.TeacherDetailFragment"
+            android:label="Teacher Detail">
+            <argument
+                android:name="teacherId"
+                app:argType="long" />
+        </fragment>
+
+        <fragment
+            android:id="@+id/studentMessagesFragment"
+            android:name="com.example.uniapp.ui.student.messages.StudentMessagesFragment" />
+    </navigation>
+
+    <!-- Navigation Actions -->
+    <action
+        android:id="@+id/action_loginFragment_to_signupFragment"
+        app:destination="@id/signupFragment" />
+
+    <action
+        android:id="@+id/action_loginFragment_to_teacherNavigation"
+        app:destination="@id/teacherNavigation"
+        app:popUpTo="@id/loginFragment"
+        app:popUpToInclusive="true" />
+
+    <action
+        android:id="@+id/action_loginFragment_to_studentNavigation"
+        app:destination="@id/studentNavigation"
+        app:popUpTo="@id/loginFragment"
+        app:popUpToInclusive="true" />
+
+</navigation>

@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/colorBackground"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".ui.student.search.TeacherDetailFragment">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ProgressBar
+            android:id="@+id/progress_bar"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:visibility="gone"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Name -->
+
+
+        <TextView
+            android:id="@+id/name_text"
+            style="@style/AppText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textAlignment="textStart"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:paddingBottom="18dp"
+            app:layout_constraintEnd_toStartOf="@id/progress_bar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- Level -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/level_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Должность:"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/name_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/level_text" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/level_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/name_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Degree -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/degree_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Степень:"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/level_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/degree_text" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/degree_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/level_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Availability -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/availability_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Доступность для встречи (1-10):"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/degree_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/availability_text" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/availability_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/degree_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Interests -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/interests_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Области исследования"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/availability_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/interests_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginTop="4dp"
+            app:layout_constraintTop_toBottomOf="@id/interests_label"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Projects -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/projects_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Проекты"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/interests_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/projects_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginTop="4dp"
+            app:layout_constraintTop_toBottomOf="@id/projects_label"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Mail -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/mail_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Почта МЭИ"
+            android:textStyle="bold"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/projects_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/mail_text" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/mail_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:autoLink="email"
+            android:layout_marginTop="12dp"
+            app:layout_constraintTop_toBottomOf="@id/projects_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Response time -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/response_time_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Среднее время ответа:"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/mail_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/response_time_text" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/response_time_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/mail_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Interview link -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/interview_link_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Ссылка на интервью:"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/response_time_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/interview_link_text" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/interview_link_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:autoLink="web"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/response_time_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- TG tag -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/tg_tag_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Telegram:"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/interview_link_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/tg_tag_text" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/tg_tag_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/interview_link_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- VK link -->
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/vk_link_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="VK:"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintTop_toBottomOf="@id/tg_tag_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/vk_link_text" />
+
+        <TextView
+            style="@style/AppText"
+            android:id="@+id/vk_link_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:autoLink="web"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/tg_tag_text"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <!-- Apply button -->
+        <Button
+            style="@style/AppButton"
+            android:id="@+id/apply_button"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Подать заявку"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintTop_toBottomOf="@id/vk_link_text"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

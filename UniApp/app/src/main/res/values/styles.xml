@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="AppText">
+        <item name="android:textColor">@color/colorOnBackground</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="AppInput">
+        <item name="android:background">@color/white</item>
+        <item name="android:textColor">@color/black</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Shape.RoundedButton" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="AppButton" parent="Widget.MaterialComponents.Button">
+        <item name="shapeAppearanceOverlay">@style/Shape.RoundedButton</item>
+        <item name="backgroundTint">@color/darkAccent</item>
+        <item name="android:textColor">@color/colorOnPrimary</item>
+    </style>
+
+</resources>
